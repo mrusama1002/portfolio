@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Usama Khan - Full-Stack Developer | Technology Lead</title>
+    <meta name="description" content="6+ years Full-Stack Developer specializing in PHP Laravel, Shopify, AI Automation, CRM Systems & eCommerce. Building scalable solutions for startups & enterprises.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(50px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-inter scroll-smooth overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 glass-effect backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold gradient-text">MUK</div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors font-medium">Home</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors font-medium">About</a>
+                    <a href="#experience" class="text-gray-300 hover:text-white transition-colors font-medium">Experience</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors font-medium">Projects</a>
+                    <a href="#services" class="text-gray-300 hover:text-white transition-colors font-medium">Services</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors font-medium">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#contact" class="bg-gradient-to-r from-purple-600 to-blue-600 px-6 py-2 rounded-full font-semibold hover:shadow-xl hover:shadow-purple-500/25 transition-all duration-300">Hire Me</a>
+                    <button id="mobile-menu-btn" class="md:hidden p-2">
+                        <i class="fas fa-bars text-2xl text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/95 backdrop-blur-xl border-t border-gray-800 px-6 pb-6 space-y-4">
+            <a href="#home" class="block py-2 font-medium hover:text-purple-400">Home</a>
+            <a href="#about" class="block py-2 font-medium hover:text-purple-400">About</a>
+            <a href="#experience" class="block py-2 font-medium hover:text-purple-400">Experience</a>
+            <a href="#projects" class="block py-2 font-medium hover:text-purple-400">Projects</a>
+            <a href="#services" class="block py-2 font-medium hover:text-purple-400">Services</a>
+            <a href="#contact" class="block py-2 font-medium hover:text-purple-400">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-blue-900/20"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <div class="animate-slide-up">
+                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                    Muhammad Usama Khan
+                </h1>
+                <p class="text-xl lg:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto font-medium">
+                    <span class="gradient-text">Full-Stack Developer (PHP Laravel)</span> | Product & Technology Lead
+                </p>
+                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+                    Building scalable AI-powered CRMs, automation systems, and eCommerce platforms. 6+ years transforming business ideas into high-performance digital solutions.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-2xl mx-auto">
+                    <a href="#contact" class="bg-gradient-to-r from-purple-600 to-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 w-full sm:w-auto text-center">Hire Me Now</a>
+                    <a href="#projects" class="border-2 border-white/20 px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-gray-900 transition-all duration-300 w-full sm:w-auto text-center">View Projects</a>
+                </div>
+            </div>
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-white/10">
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text">6+</div>
+                    <div class="text-gray-400">Years Experience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text">25+</div>
+                    <div class="text-gray-400">Projects Delivered</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text">99%</div>
+                    <div class="text-gray-400">Client Satisfaction</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold gradient-text">5+</div>
+                    <div class="text-gray-400">Tech Stack Mastered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-gray-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold gradient-text mb-6">About Me</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Turning complex business challenges into elegant, scalable solutions</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h3 class="text-4xl font-bold mb-8">Full-Stack Architect with AI Expertise</h3>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+                        With 6+ years as a Full-Stack Developer and Technology Lead, I specialize in crafting intelligent systems that drive business growth. 
+                        From AI-powered CRMs to seamless eCommerce platforms, I build solutions that scale effortlessly.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-12">
+                        <div class="glass-effect p-6 rounded-2xl">
+                            <div class="text-2xl gradient-text mb-3"><i class="fas fa-brain"></i></div>
+                            <h4 class="font-semibold mb-2">AI & Automation</h4>
+                            <p class="text-gray-400 text-sm">Intelligent systems that work 24/7</p>
+                        </div>
+                        <div class="glass-effect p-6 rounded-2xl">
+                            <div class="text-2xl gradient-text mb-3"><i class="fas fa-rocket"></i></div>
+                            <h4 class="font-semibold mb-2">Scalable Architecture</h4>
+                            <p class="text-gray-400 text-sm">Built to handle millions of users</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative animate-float">
+                    <div class="glass-effect rounded-3xl p-12 text-center">
+                        <div class="w-48 h-48 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mx-auto mb-8 flex items-center justify-center text-5xl">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="text-3xl font-bold gradient-text">150+</div>
+                            <div class="text-gray-400">Business Automations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="py-32 gradient-bg">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold text-white mb-6">Tech Stack</h2>
+                <p class="text-xl text-gray-300">Mastered technologies that power modern enterprises</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-8 gradient-text">Backend</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">PHP</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Laravel</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">CodeIgniter</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">CakePHP</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">REST APIs</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">MYSQL</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Livewire</span>
+                    </div>
+                </div>
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-8 gradient-text">Frontend</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Vue.js</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Tailwind CSS</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Bootstrap</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">JavaScript</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">HTML/CSS</span>
+                    </div>
+                </div>
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-8 gradient-text">eCommerce & Tools</h3>
+                    <div class="grid grid-cols-2 gap-4 text-sm">
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">Shopify</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">WordPress</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">WooCommerce</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">MySQL</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-xl">AWS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-32 bg-gray-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Professional Journey</h2>
+                <p class="text-xl text-gray-400">Proven track record of delivering business impact</p>
+            </div>
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-8 md:left-1/2 w-0.5 h-full bg-gradient-to-b from-purple-500 to-blue-500 hidden lg:block"></div>
+                <div class="space-y-16">
+                    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16 group">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:translate-x-4 transition-transform duration-300 z-10">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:ml-12">
+                            <h3 class="text-3xl font-bold mb-4 gradient-text">Product & Tech Lead</h3>
+                            <h4 class="text-xl font-semibold mb-4 text-white">BookingWhizz</h4>
+                            <p class="text-gray-400 mb-6">Led development of AI-powered booking engine with 300% conversion improvement</p>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Laravel</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Vue.js</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">MySql</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Campaign Automation</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Upsell Module</span>
+                            </div>
+                            <div class="text-lg font-semibold text-green-400">⚡ 10x booking automation | $500K revenue impact</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-8 lg:gap-16 group">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:-translate-x-4 transition-transform duration-300 z-10">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:mr-12">
+                            <h3 class="text-3xl font-bold mb-4 gradient-text">Shopify Developer</h3>
+                            <h4 class="text-xl font-semibold mb-4 text-white">Multiple eCommerce Brands</h4>
+                            <p class="text-gray-400 mb-6">Built 15+ high-converting Shopify stores with custom upsell automation</p>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Shopify</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Liquid</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">APIs</span>
+                            </div>
+                            <div class="text-lg font-semibold text-green-400">⚡ 45% AOV increase | 200K+ orders processed</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16 group">
+                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:translate-x-4 transition-transform duration-300 z-10">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:ml-12">
+                            <h3 class="text-3xl font-bold mb-4 gradient-text">Full-Stack Developer</h3>
+                            <h4 class="text-xl font-semibold mb-4 text-white">Native Brains, Valuency</h4>
+                            <p class="text-gray-400 mb-6">Developed scalable POS systems, CMS platforms, and API integrations for global clients</p>
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">PHP</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Laravel</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">CakePHP</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">MySQL</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Vue.js</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Livewire</span>
+                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Rest API</span>
+                            </div>
+                            <div class="text-lg font-semibold text-green-400">⚡ Built scalable SaaS & B2B systems</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-32 gradient-bg">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold text-white mb-6">Projects</h2>
+                <p class="text-xl text-gray-300">Real-world systems delivering measurable impact</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">AI-Powered CRM</h3>
+                    <p class="text-gray-400 mb-4">Centralized CRM with automation & loyalty engine</p>
+                    <div class="text-sm text-purple-400">Laravel • AI • APIs</div>
+                </div>
+
+                <!-- POS System -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">POS Management System</h3>
+                    <p class="text-gray-400 mb-4">B2B POS system with reseller modules, subscriptions & inventory tracking</p>
+                    <div class="text-sm text-purple-400">PHP • MySQL • SaaS</div>
+                </div>
+
+                <!-- Telemart API -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">Telemart API Integration</h3>
+                    <p class="text-gray-400 mb-4">Integrated product syncing, order automation & inventory via Telemart.pk APIs</p>
+                    <div class="text-sm text-purple-400">REST API • Laravel • Webhooks</div>
+                </div>
+
+                <!-- Booking Integrations -->
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">OTA Booking Integrations</h3>
+                    <p class="text-gray-400 mb-4">Integrated hotel systems with Agoda & Booking.com for real-time bookings</p>
+                    <div class="text-sm text-purple-400">APIs • PMS • Integrations</div>
+                </div>
+
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">Upsell Automation</h3>
+                    <p class="text-gray-400 mb-4">WhatsApp & email automation workflows</p>
+                    <div class="text-sm text-purple-400">Automation • APIs</div>
+                </div>
+
+                <div class="glass-effect p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">Shopify Store Development</h3>
+                    <p class="text-gray-400 mb-4">
+                        Designed and developed high-converting Shopify stores with custom themes, app integrations, and optimized checkout flows.
+                    </p>
+                    <div class="text-sm text-purple-400">Shopify • Liquid • APIs • UX Optimization</div>
+                    <div class="text-green-400 text-sm mt-2">⚡ Increased conversion rate & AOV with upsell strategies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-32 bg-gray-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl font-bold gradient-text mb-6">Services</h2>
+                <p class="text-xl text-gray-400">Solutions I offer</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-effect p-6 rounded-2xl text-center">
+                    <i class="fas fa-code text-3xl mb-4 gradient-text"></i>
+                    <h3 class="font-semibold">Web Development</h3>
+                </div>
+
+                <div class="glass-effect p-6 rounded-2xl text-center">
+                    <i class="fas fa-store text-3xl mb-4 gradient-text"></i>
+                    <h3 class="font-semibold">Shopify Stores</h3>
+                </div>
+
+                <div class="glass-effect p-6 rounded-2xl text-center">
+                    <i class="fas fa-cogs text-3xl mb-4 gradient-text"></i>
+                    <h3 class="font-semibold">CRM Automation</h3>
+                </div>
+
+                <div class="glass-effect p-6 rounded-2xl text-center">
+                    <i class="fas fa-robot text-3xl mb-4 gradient-text"></i>
+                    <h3 class="font-semibold">AI Solutions</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-32 gradient-bg">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Let's Work Together</h2>
+            <p class="text-gray-300 mb-10">Have a project idea? Let’s build something amazing.</p>
+
+            <div class="space-y-4 mb-10">
+                <a href="tel:923322208090"><i class="fas fa-phone"></i> 0332 2208090</a><br>
+                <a href="mailto:mr.usamakhan1002@gmail.com"><i class="fas fa-envelope"></i> mr.usamakhan1002@gmail.com</a><br>
+                <a href="https://www.linkedin.com/in/mr-usama-khan/" target="_blank"><i class="fas fa-link"></i> Linkedin Profile</a>
+            </div>
+
+            <a href="mailto:mr.usamakhan1002@gmail.com" class="bg-gradient-to-r from-purple-600 to-blue-600 px-8 py-4 rounded-full font-semibold">
+                Contact Me
+            </a>
+        </div>
+    </section>
+    <div class="fixed bottom-6 right-6 group z-50">
+    <a href="https://wa.me/923322208090" target="_blank"
+       class="bg-green-500 hover:bg-green-600 text-white w-16 h-16 flex items-center justify-center rounded-full shadow-2xl transition-all duration-300">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+    <span class="absolute right-20 bottom-4 bg-black text-white text-sm px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition">
+        Chat on WhatsApp
+    </span>
+</div>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 text-center text-gray-500">
+        <p>© 2026 Muhammad Usama Khan. All rights reserved.</p>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-gray-900');
+            } else {
+                nav.classList.remove('bg-gray-900');
+            }
+        });
+
+        // Smooth scroll fix for mobile menu links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
