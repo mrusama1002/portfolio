@@ -1,440 +1,701 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Muhammad Usama Khan - Full-Stack Developer | Technology Lead</title>
-    <meta name="description" content="6+ years Full-Stack Developer specializing in PHP Laravel, Shopify, AI Automation, CRM Systems & eCommerce. Building scalable solutions for startups & enterprises.">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 1s ease-in-out',
-                        'slide-up': 'slideUp 0.8s ease-out',
-                        'float': 'float 3s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(50px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .gradient-bg {
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .scroll-smooth {
-            scroll-behavior: smooth;
-        }
-    </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="6+ years Full-Stack Developer specializing in PHP Laravel, Shopify, AI Automation, CRM Systems & eCommerce."/>
+<title>Muhammad Usama Khan — Full-Stack Developer & Technology Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Chakra+Petch:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  
+  --bg:#020610;
+  --neon:#00b4ff;
+  --neon2:#0057ff;
+  --accent:#7b2fff;
+  --white:#e8f4ff;
+  --muted:rgba(120,190,255,0.45);
+  --card:rgba(0,180,255,0.03);
+  --border:rgba(0,180,255,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Chakra Petch',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;cursor:none;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--neon);}
+
+/* CURSOR */
+#cur{width:6px;height:6px;background:var(--neon);position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);}
+#cur-box{width:28px;height:28px;border:1px solid var(--neon);position:fixed;z-index:9998;pointer-events:none;transform:translate(-50%,-50%) rotate(45deg);transition:all .08s linear;opacity:0.6;}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:10000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.ld-bar-wrap{width:220px;height:2px;background:rgba(0,180,255,0.1);position:relative;overflow:hidden;}
+.ld-bar-wrap::after{content:'';position:absolute;left:0;top:0;height:100%;background:linear-gradient(90deg,var(--neon2),var(--neon));animation:ldProg 2s ease forwards;}
+.ld-text{font-family:'Russo One',sans-serif;font-size:clamp(1.5rem,6vw,3.5rem);letter-spacing:0.12em;color:var(--neon);text-shadow:0 0 30px rgba(0,180,255,0.6);animation:ldIn .6s .3s ease both;}
+.ld-sub{font-size:0.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--muted);}
+@keyframes ldProg{from{width:0}to{width:100%}}
+@keyframes ldIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* SCANLINES */
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.07) 2px,rgba(0,0,0,0.07) 4px);}
+
+/* STARS */
+#starCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* GLOW ORBS */
+.go{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(120px);}
+.go1{width:500px;height:500px;background:rgba(0,180,255,0.06);top:-150px;left:-100px;}
+.go2{width:400px;height:400px;background:rgba(0,87,255,0.06);bottom:10%;right:-100px;}
+.go3{width:300px;height:300px;background:rgba(123,47,255,0.04);top:40%;left:40%;}
+
+/* PERSPECTIVE GRID */
+.p-grid{position:fixed;bottom:0;left:0;right:0;height:55vh;z-index:0;pointer-events:none;overflow:hidden;}
+.p-grid svg{position:absolute;bottom:0;left:0;width:100%;height:100%;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,180,255,0.08);background:rgba(6,5,0,0.8);backdrop-filter:blur(20px);transition:all .3s;}
+nav.scrolled{padding:13px 5%;background:rgba(6,5,0,0.97);}
+.nav-logo{font-family:'Russo One',sans-serif;font-size:1.1rem;letter-spacing:0.15em;color:var(--neon);text-decoration:none;text-shadow:0 0 20px rgba(0,180,255,0.5);}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;}
+.nav-links a:hover{color:var(--neon);}
+.nav-cta{border:1px solid var(--neon);color:var(--neon);padding:9px 22px;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-weight:700;transition:all .3s;background:rgba(0,180,255,0.04);clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);}
+.nav-cta:hover{background:var(--neon);color:#020610;box-shadow:0 0 30px rgba(0,180,255,0.5);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:none;}
+.hamburger span{width:22px;height:1px;background:var(--neon);}
+
+/* HERO */
+#home{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;padding:120px 5% 80px;overflow:hidden;}
+.hero-inner{max-width:1000px;}
+.hero-tag{display:flex;align-items:center;gap:14px;margin-bottom:28px;animation:fadeUp .8s 2.5s ease both;}
+.hero-tag-dash{width:32px;height:1px;background:var(--neon);}
+.hero-tag-txt{font-size:0.68rem;letter-spacing:5px;text-transform:uppercase;color:var(--neon);font-weight:700;}
+.hero-title{font-family:'Russo One',sans-serif;font-size:clamp(2.5rem,8vw,7rem);line-height:0.95;letter-spacing:0.02em;margin-bottom:12px;}
+.hero-title .line{display:block;overflow:hidden;}
+.hero-title .word{display:inline-block;animation:wordSlide .9s cubic-bezier(.16,1,.3,1) both;}
+.w1{animation-delay:2.6s}
+.w2{animation-delay:2.75s;color:var(--neon);text-shadow:0 0 40px rgba(0,180,255,0.5);}
+.w3{animation-delay:2.9s}
+.w4{animation-delay:3.05s;-webkit-text-stroke:1px var(--neon2);color:transparent;}
+.w5{animation-delay:3.2s;color:var(--neon2);text-shadow:0 0 30px rgba(0,87,255,0.5);}
+@keyframes wordSlide{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+.hero-role{font-size:clamp(0.85rem,2vw,1.1rem);color:var(--muted);letter-spacing:3px;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:32px;animation:fadeUp .8s 3.3s ease both;}
+.hero-role span{color:var(--neon2);}
+.hero-bottom{display:flex;align-items:flex-start;gap:48px;flex-wrap:wrap;animation:fadeUp .9s 3.5s ease both;}
+.hero-sub{font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--muted);max-width:420px;line-height:1.85;}
+.hero-sub span{color:var(--neon);}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+.btn-neon{background:transparent;border:1px solid var(--neon);color:var(--neon);padding:14px 32px;font-family:'Chakra Petch',sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);position:relative;overflow:hidden;}
+.btn-neon::before{content:'';position:absolute;inset:0;background:var(--neon);transform:translateX(-101%);transition:transform .3s;}
+.btn-neon:hover::before{transform:translateX(0);}
+.btn-neon:hover{color:#020610;box-shadow:0 0 40px rgba(0,180,255,0.5);}
+.btn-neon span{position:relative;z-index:1;}
+.btn-outline-neon{background:transparent;border:1px solid rgba(0,180,255,0.3);color:var(--muted);padding:14px 32px;font-family:'Chakra Petch',sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:inline-block;transition:all .3s;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);}
+.btn-outline-neon:hover{border-color:var(--neon2);color:var(--neon2);}
+.stats-box{border:1px solid var(--border);background:var(--card);backdrop-filter:blur(12px);padding:28px 32px;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));}
+.sb-num{font-family:'Russo One',sans-serif;font-size:2rem;color:var(--neon);text-shadow:0 0 20px rgba(0,180,255,0.4);display:block;line-height:1;}
+.sb-label{font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker-strip{position:relative;z-index:2;background:#020610;border-top:1px solid rgba(0,180,255,0.2);border-bottom:1px solid rgba(0,180,255,0.2);padding:10px 0;overflow:hidden;}
+.ticker-track{display:flex;animation:ticker 25s linear infinite;white-space:nowrap;}
+.t-item{font-family:'Russo One',sans-serif;font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;color:rgba(0,180,255,0.9);padding:0 32px;display:flex;align-items:center;gap:16px;}
+.t-item::after{content:'◆';font-size:0.5rem;color:rgba(6,5,0,0.4);}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION */
+.rf-section{position:relative;z-index:2;padding:110px 5%;}
+.s-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.s-eyebrow-box{border:1px solid var(--neon);color:var(--neon);padding:3px 12px;font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;background:rgba(0,180,255,0.04);}
+.s-title{font-family:'Russo One',sans-serif;font-size:clamp(2rem,5vw,4rem);letter-spacing:0.05em;line-height:1;margin-bottom:16px;}
+.s-title .neon{color:var(--neon);text-shadow:0 0 30px rgba(0,180,255,0.4);}
+.s-title .orange{color:var(--neon2);text-shadow:0 0 30px rgba(0,87,255,0.3);}
+.s-title .pink{color:var(--accent);text-shadow:0 0 30px rgba(255,60,120,0.3);}
+.s-sub{font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--muted);line-height:1.8;max-width:500px;}
+
+/* RF CARD */
+.rf-card{border:1px solid var(--border);background:var(--card);backdrop-filter:blur(16px);transition:all .4s;position:relative;overflow:hidden;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));}
+.rf-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,180,255,0.04),transparent);opacity:0;transition:opacity .4s;}
+.rf-card:hover{border-color:rgba(0,180,255,0.4);transform:translateY(-5px);box-shadow:0 0 30px rgba(0,180,255,0.08),inset 0 0 30px rgba(0,180,255,0.03);}
+.rf-card:hover::after{opacity:1;}
+.corner{position:absolute;width:12px;height:12px;}
+.corner-tl{top:0;left:0;border-top:2px solid var(--neon);border-left:2px solid var(--neon);}
+.corner-tr{top:0;right:0;border-top:2px solid var(--neon);border-right:2px solid var(--neon);}
+.corner-bl{bottom:0;left:0;border-bottom:2px solid var(--neon);border-left:2px solid var(--neon);}
+.corner-br{bottom:0;right:0;border-bottom:2px solid var(--neon);border-right:2px solid var(--neon);}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:60px auto 0;}
+.about-list{display:flex;flex-direction:column;gap:0;}
+.ab-item{display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(0,180,255,0.07);transition:all .3s;}
+.ab-item:first-child{border-top:1px solid rgba(0,180,255,0.07);}
+.ab-item:hover .ab-num{color:var(--neon);}
+.ab-num{font-family:'Russo One',sans-serif;font-size:0.75rem;color:rgba(0,180,255,0.3);letter-spacing:2px;min-width:28px;margin-top:2px;transition:color .3s;}
+.ab-title{font-size:0.95rem;font-weight:700;margin-bottom:6px;letter-spacing:1px;color:var(--white);}
+.ab-desc{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--muted);line-height:1.65;}
+
+/* PROFILE CARD */
+.profile-card{overflow:hidden;}
+.profile-top{background:linear-gradient(135deg,rgba(0,180,255,0.06),rgba(0,87,255,0.06));padding:40px;text-align:center;border-bottom:1px solid var(--border);position:relative;}
+.profile-top::before{content:'FULL-STACK DEV';position:absolute;top:12px;right:16px;font-family:'Russo One',sans-serif;font-size:0.55rem;letter-spacing:4px;color:rgba(0,180,255,0.15);}
+.profile-av{width:110px;height:110px;margin:0 auto 20px;overflow:hidden;border:1px solid var(--neon);display:flex;align-items:center;justify-content:center;font-size:3rem;background:rgba(0,180,255,0.04);box-shadow:0 0 30px rgba(0,180,255,0.15),inset 0 0 30px rgba(0,180,255,0.04);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));}
+.profile-av img{width:100%;height:100%;object-fit:cover;}
+.profile-nm{font-family:'Russo One',sans-serif;font-size:1.1rem;letter-spacing:0.06em;color:var(--neon);text-shadow:0 0 20px rgba(0,180,255,0.4);}
+.profile-rl{font-size:0.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon2);margin-top:6px;font-weight:700;}
+.profile-bot{padding:28px;}
+.profile-bio{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.profile-lnks{display:flex;gap:10px;}
+.profile-lnks a{flex:1;text-align:center;text-decoration:none;border:1px solid var(--border);color:var(--white);padding:9px;font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.profile-lnks a:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,180,255,0.05);}
+
+/* TECH STACK */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1200px;margin:60px auto 0;}
+.tech-card{padding:28px;}
+.tech-card-title{font-family:'Russo One',sans-serif;font-size:0.75rem;letter-spacing:4px;color:var(--neon);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.tech-card-title::after{content:'';flex:1;height:1px;background:rgba(0,180,255,0.12);}
+.tech-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.tech-pill{border:1px solid var(--border);color:var(--muted);padding:6px 14px;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;font-family:'Space Mono',monospace;transition:all .3s;clip-path:polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);}
+.tech-pill:hover{border-color:var(--neon);color:var(--neon);background:rgba(0,180,255,0.04);}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:16px;max-width:1000px;margin:60px auto 0;}
+.exp-card{padding:32px 36px;position:relative;}
+.exp-tag{font-size:0.62rem;letter-spacing:4px;text-transform:uppercase;color:var(--neon2);font-weight:700;margin-bottom:8px;}
+.exp-company{font-family:'Russo One',sans-serif;font-size:0.85rem;letter-spacing:3px;color:rgba(0,180,255,0.4);margin-bottom:4px;}
+.exp-role{font-family:'Russo One',sans-serif;font-size:1.4rem;letter-spacing:0.05em;color:var(--white);margin-bottom:16px;}
+.exp-role .neon{color:var(--neon);}
+.exp-desc{font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.exp-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.exp-pill{background:rgba(0,180,255,0.06);border:1px solid rgba(0,180,255,0.15);color:var(--neon);padding:4px 12px;font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;}
+.exp-impact{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--neon2);font-weight:700;display:flex;align-items:center;gap:8px;}
+.exp-impact::before{content:'⚡';}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:1200px;margin:60px auto 0;}
+.proj-card{padding:32px 28px;}
+.proj-id{font-family:'Russo One',sans-serif;font-size:0.6rem;letter-spacing:5px;color:rgba(0,180,255,0.2);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.proj-id::after{content:'';flex:1;height:1px;background:rgba(0,180,255,0.06);}
+.proj-title{font-family:'Russo One',sans-serif;font-size:1.1rem;letter-spacing:0.05em;margin-bottom:10px;}
+.proj-title .neon{color:var(--neon);}
+.proj-desc{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.proj-tag{font-size:0.62rem;letter-spacing:2px;background:rgba(0,180,255,0.05);border:1px solid rgba(0,180,255,0.12);color:var(--muted);padding:3px 10px;}
+.proj-impact{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--neon2);}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1200px;margin:60px auto 0;}
+.svc-rf{padding:28px;text-align:center;}
+.svc-icon-rf{font-size:2rem;margin-bottom:14px;display:block;filter:drop-shadow(0 0 10px rgba(0,180,255,0.3));}
+.svc-title-rf{font-family:'Russo One',sans-serif;font-size:0.9rem;letter-spacing:0.08em;color:var(--white);margin-bottom:8px;}
+.svc-line{width:30px;height:1px;background:var(--neon);margin:0 auto;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:48px;max-width:1100px;margin:60px auto 0;align-items:start;}
+.ci-rf{border:1px solid var(--border);background:var(--card);backdrop-filter:blur(12px);padding:18px 20px;display:flex;align-items:center;gap:16px;transition:all .3s;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);margin-bottom:12px;text-decoration:none;}
+.ci-rf:hover{border-color:rgba(0,180,255,0.35);background:rgba(0,180,255,0.04);}
+.ci-icon-rf{font-size:1.2rem;}
+.ci-lbl{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon);display:block;margin-bottom:3px;font-weight:700;}
+.ci-val{font-family:'Space Mono',monospace;font-size:0.82rem;color:var(--white);}
+.urgency-rf{border:1px solid rgba(0,87,255,0.25);background:rgba(0,87,255,0.04);backdrop-filter:blur(12px);padding:24px;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);}
+.urgency-rf h4{font-family:'Russo One',sans-serif;font-size:0.95rem;color:var(--neon2);letter-spacing:0.05em;margin-bottom:10px;text-shadow:0 0 20px rgba(0,87,255,0.3);}
+.urgency-rf p{font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);line-height:1.7;}
+.urgency-rf .hi{color:var(--neon);font-weight:700;}
+.form-rf{border:1px solid var(--border);background:var(--card);backdrop-filter:blur(20px);padding:36px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));position:relative;}
+.form-title-rf{font-family:'Russo One',sans-serif;font-size:0.95rem;letter-spacing:0.1em;color:var(--neon);margin-bottom:28px;text-shadow:0 0 20px rgba(0,180,255,0.3);}
+.fg-rf{margin-bottom:16px;}
+.fg-label{font-size:0.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--neon);display:block;margin-bottom:7px;font-weight:700;}
+.fg-input{width:100%;background:rgba(0,180,255,0.02);border:1px solid rgba(0,180,255,0.1);padding:12px 14px;color:var(--white);font-family:'Space Mono',monospace;font-size:0.82rem;outline:none;transition:all .3s;clip-path:polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);}
+.fg-input:focus{border-color:rgba(0,180,255,0.45);background:rgba(0,180,255,0.04);box-shadow:0 0 20px rgba(0,180,255,0.06);}
+.fg-input::placeholder{color:rgba(0,180,255,0.2);}
+.fg-input option{background:#020610;}
+textarea.fg-input{height:110px;resize:vertical;clip-path:none;}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f-submit-rf{width:100%;background:transparent;border:1px solid var(--neon);color:var(--neon);padding:15px;font-family:'Chakra Petch',sans-serif;font-size:0.8rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;cursor:none;transition:all .3s;position:relative;overflow:hidden;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);box-shadow:0 0 20px rgba(0,180,255,0.1);}
+.f-submit-rf::before{content:'';position:absolute;inset:0;background:var(--neon);transform:translateX(-101%);transition:transform .3s;}
+.f-submit-rf:hover::before{transform:translateX(0);}
+.f-submit-rf:hover{color:#020610;box-shadow:0 0 40px rgba(0,180,255,0.4);}
+.f-submit-rf span{position:relative;z-index:1;}
+
+/* FOOTER */
+footer{position:relative;z-index:2;background:rgba(6,5,0,0.97);border-top:1px solid var(--border);padding:36px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.f-logo-rf{font-family:'Russo One',sans-serif;font-size:1rem;letter-spacing:0.15em;color:var(--neon);text-shadow:0 0 20px rgba(0,180,255,0.4);}
+.f-copy{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--muted);}
+.f-lnks{display:flex;gap:24px;}
+.f-lnks a{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+.f-lnks a:hover{color:var(--neon);}
+
+/* WA */
+.wa-rf{position:fixed;bottom:28px;right:28px;z-index:200;width:50px;height:50px;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:1.4rem;text-decoration:none;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:all .3s;animation:waPulse 2.5s infinite;}
+.wa-rf:hover{transform:scale(1.08);}
+@keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.4)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.sr.in{opacity:1;transform:translateY(0);}
+.sr-l{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease;}
+.sr-l.in{opacity:1;transform:translateX(0);}
+.sr-r{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease;}
+.sr-r.in{opacity:1;transform:translateX(0);}
+
+/* MOBILE NAV */
+.mob-nav{display:none;flex-direction:column;position:fixed;inset:0;z-index:99;background:rgba(6,5,0,0.98);backdrop-filter:blur(20px);align-items:center;justify-content:center;gap:36px;}
+.mob-nav.open{display:flex;}
+.mob-nav a{font-family:'Russo One',sans-serif;font-size:2rem;letter-spacing:0.12em;text-decoration:none;color:var(--white);transition:color .3s;}
+.mob-nav a:hover{color:var(--neon);text-shadow:0 0 30px rgba(0,180,255,0.5);}
+.mob-close{position:absolute;top:28px;right:28px;font-size:1.6rem;color:var(--muted);cursor:none;}
+
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  .stats-box{display:grid;grid-template-columns:1fr 1fr;}
+  body{cursor:auto;}
+  #cur,#cur-box{display:none;}
+}
+@media(max-width:600px){
+  .fg-row{grid-template-columns:1fr;}
+  footer{flex-direction:column;text-align:center;}
+  .form-rf{padding:24px 18px;}
+  .hero-actions{flex-direction:column;}
+}
+</style>
 </head>
-<body class="bg-gray-900 text-white font-inter scroll-smooth overflow-x-hidden">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 transition-all duration-300 glass-effect backdrop-blur-xl">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex justify-between items-center py-4">
-                <div class="text-2xl font-bold gradient-text">MUK</div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="text-gray-300 hover:text-white transition-colors font-medium">Home</a>
-                    <a href="#about" class="text-gray-300 hover:text-white transition-colors font-medium">About</a>
-                    <a href="#experience" class="text-gray-300 hover:text-white transition-colors font-medium">Experience</a>
-                    <a href="#projects" class="text-gray-300 hover:text-white transition-colors font-medium">Projects</a>
-                    <a href="#services" class="text-gray-300 hover:text-white transition-colors font-medium">Services</a>
-                    <a href="#contact" class="text-gray-300 hover:text-white transition-colors font-medium">Contact</a>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <a href="#contact" class="bg-gradient-to-r from-purple-600 to-blue-600 px-6 py-2 rounded-full font-semibold hover:shadow-xl hover:shadow-purple-500/25 transition-all duration-300">Hire Me</a>
-                    <button id="mobile-menu-btn" class="md:hidden p-2">
-                        <i class="fas fa-bars text-2xl text-gray-300"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/95 backdrop-blur-xl border-t border-gray-800 px-6 pb-6 space-y-4">
-            <a href="#home" class="block py-2 font-medium hover:text-purple-400">Home</a>
-            <a href="#about" class="block py-2 font-medium hover:text-purple-400">About</a>
-            <a href="#experience" class="block py-2 font-medium hover:text-purple-400">Experience</a>
-            <a href="#projects" class="block py-2 font-medium hover:text-purple-400">Projects</a>
-            <a href="#services" class="block py-2 font-medium hover:text-purple-400">Services</a>
-            <a href="#contact" class="block py-2 font-medium hover:text-purple-400">Contact</a>
-        </div>
-    </nav>
+<body>
 
-    <!-- Hero Section -->
-    <section id="home" class="min-h-screen flex items-center justify-center pt-20 gradient-bg relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-purple-900/20 to-blue-900/20"></div>
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-10">
-            <div class="animate-slide-up">
-                <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                    Muhammad Usama Khan
-                </h1>
-                <p class="text-xl lg:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto font-medium">
-                    <span class="gradient-text">Full-Stack Developer (PHP Laravel)</span> | Product & Technology Lead
-                </p>
-                <p class="text-lg text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-                    Building scalable AI-powered CRMs, automation systems, and eCommerce platforms. 6+ years transforming business ideas into high-performance digital solutions.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center max-w-2xl mx-auto">
-                    <a href="#contact" class="bg-gradient-to-r from-purple-600 to-blue-600 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 w-full sm:w-auto text-center">Hire Me Now</a>
-                    <a href="#projects" class="border-2 border-white/20 px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-gray-900 transition-all duration-300 w-full sm:w-auto text-center">View Projects</a>
-                </div>
-            </div>
-            <!-- Stats -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-12 border-t border-white/10">
-                <div class="text-center">
-                    <div class="text-3xl font-bold gradient-text">6+</div>
-                    <div class="text-gray-400">Years Experience</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-bold gradient-text">25+</div>
-                    <div class="text-gray-400">Projects Delivered</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-bold gradient-text">99%</div>
-                    <div class="text-gray-400">Client Satisfaction</div>
-                </div>
-                <div class="text-center">
-                    <div class="text-3xl font-bold gradient-text">5+</div>
-                    <div class="text-gray-400">Tech Stack Mastered</div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div id="cur"></div>
+<div id="cur-box"></div>
+<div class="go go1"></div>
+<div class="go go2"></div>
+<div class="go go3"></div>
+<div class="scanlines"></div>
+<canvas id="starCanvas"></canvas>
 
-    <!-- About Section -->
-    <section id="about" class="py-32 bg-gray-900/50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-bold gradient-text mb-6">About Me</h2>
-                <p class="text-xl text-gray-400 max-w-2xl mx-auto">Turning complex business challenges into elegant, scalable solutions</p>
-            </div>
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="animate-fade-in">
-                    <h3 class="text-4xl font-bold mb-8">Full-Stack Architect with AI Expertise</h3>
-                    <p class="text-lg text-gray-300 mb-8 leading-relaxed">
-                        With 6+ years as a Full-Stack Developer and Technology Lead, I specialize in crafting intelligent systems that drive business growth. 
-                        From AI-powered CRMs to seamless eCommerce platforms, I build solutions that scale effortlessly.
-                    </p>
-                    <div class="grid grid-cols-2 gap-6 mb-12">
-                        <div class="glass-effect p-6 rounded-2xl">
-                            <div class="text-2xl gradient-text mb-3"><i class="fas fa-brain"></i></div>
-                            <h4 class="font-semibold mb-2">AI & Automation</h4>
-                            <p class="text-gray-400 text-sm">Intelligent systems that work 24/7</p>
-                        </div>
-                        <div class="glass-effect p-6 rounded-2xl">
-                            <div class="text-2xl gradient-text mb-3"><i class="fas fa-rocket"></i></div>
-                            <h4 class="font-semibold mb-2">Scalable Architecture</h4>
-                            <p class="text-gray-400 text-sm">Built to handle millions of users</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="relative animate-float">
-                    <div class="glass-effect rounded-3xl p-12 text-center">
-                        <div class="w-48 h-48 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full mx-auto mb-8 flex items-center justify-center text-5xl">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div class="space-y-2">
-                            <div class="text-3xl font-bold gradient-text">150+</div>
-                            <div class="text-gray-400">Business Automations</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section class="py-32 gradient-bg">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-bold text-white mb-6">Tech Stack</h2>
-                <p class="text-xl text-gray-300">Mastered technologies that power modern enterprises</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-8 gradient-text">Backend</h3>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">PHP</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Laravel</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">CodeIgniter</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">CakePHP</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">REST APIs</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">MYSQL</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Livewire</span>
-                    </div>
-                </div>
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-8 gradient-text">Frontend</h3>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Vue.js</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Tailwind CSS</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Bootstrap</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">JavaScript</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">HTML/CSS</span>
-                    </div>
-                </div>
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-8 gradient-text">eCommerce & Tools</h3>
-                    <div class="grid grid-cols-2 gap-4 text-sm">
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">Shopify</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">WordPress</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">WooCommerce</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">MySQL</span>
-                        <span class="bg-white/10 px-4 py-2 rounded-xl">AWS</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Timeline -->
-    <section id="experience" class="py-32 bg-gray-900/50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-bold gradient-text mb-6">Professional Journey</h2>
-                <p class="text-xl text-gray-400">Proven track record of delivering business impact</p>
-            </div>
-            <div class="relative">
-                <!-- Timeline Line -->
-                <div class="absolute left-8 md:left-1/2 w-0.5 h-full bg-gradient-to-b from-purple-500 to-blue-500 hidden lg:block"></div>
-                <div class="space-y-16">
-                    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16 group">
-                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:translate-x-4 transition-transform duration-300 z-10">
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:ml-12">
-                            <h3 class="text-3xl font-bold mb-4 gradient-text">Product & Tech Lead</h3>
-                            <h4 class="text-xl font-semibold mb-4 text-white">BookingWhizz</h4>
-                            <p class="text-gray-400 mb-6">Led development of AI-powered booking engine with 300% conversion improvement</p>
-                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Laravel</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Vue.js</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">MySql</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Campaign Automation</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Upsell Module</span>
-                            </div>
-                            <div class="text-lg font-semibold text-green-400">⚡ 10x booking automation | $500K revenue impact</div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col lg:flex-row-reverse items-center lg:items-start gap-8 lg:gap-16 group">
-                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:-translate-x-4 transition-transform duration-300 z-10">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:mr-12">
-                            <h3 class="text-3xl font-bold mb-4 gradient-text">Shopify Developer</h3>
-                            <h4 class="text-xl font-semibold mb-4 text-white">Multiple eCommerce Brands</h4>
-                            <p class="text-gray-400 mb-6">Built 15+ high-converting Shopify stores with custom upsell automation</p>
-                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Shopify</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Liquid</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">APIs</span>
-                            </div>
-                            <div class="text-lg font-semibold text-green-400">⚡ 45% AOV increase | 200K+ orders processed</div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col lg:flex-row items-center lg:items-start gap-8 lg:gap-16 group">
-                        <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl flex items-center justify-center text-2xl font-bold shrink-0 animate-pulse lg:group-hover:translate-x-4 transition-transform duration-300 z-10">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div class="glass-effect p-8 rounded-2xl flex-1 lg:ml-12">
-                            <h3 class="text-3xl font-bold mb-4 gradient-text">Full-Stack Developer</h3>
-                            <h4 class="text-xl font-semibold mb-4 text-white">Native Brains, Valuency</h4>
-                            <p class="text-gray-400 mb-6">Developed scalable POS systems, CMS platforms, and API integrations for global clients</p>
-                            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">PHP</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Laravel</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">CakePHP</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">MySQL</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Vue.js</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Livewire</span>
-                                <span class="bg-white/10 px-4 py-2 rounded-xl text-sm">Rest API</span>
-                            </div>
-                            <div class="text-lg font-semibold text-green-400">⚡ Built scalable SaaS & B2B systems</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="py-32 gradient-bg">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-bold text-white mb-6">Projects</h2>
-                <p class="text-xl text-gray-300">Real-world systems delivering measurable impact</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">AI-Powered CRM</h3>
-                    <p class="text-gray-400 mb-4">Centralized CRM with automation & loyalty engine</p>
-                    <div class="text-sm text-purple-400">Laravel • AI • APIs</div>
-                </div>
-
-                <!-- POS System -->
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">POS Management System</h3>
-                    <p class="text-gray-400 mb-4">B2B POS system with reseller modules, subscriptions & inventory tracking</p>
-                    <div class="text-sm text-purple-400">PHP • MySQL • SaaS</div>
-                </div>
-
-                <!-- Telemart API -->
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">Telemart API Integration</h3>
-                    <p class="text-gray-400 mb-4">Integrated product syncing, order automation & inventory via Telemart.pk APIs</p>
-                    <div class="text-sm text-purple-400">REST API • Laravel • Webhooks</div>
-                </div>
-
-                <!-- Booking Integrations -->
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">OTA Booking Integrations</h3>
-                    <p class="text-gray-400 mb-4">Integrated hotel systems with Agoda & Booking.com for real-time bookings</p>
-                    <div class="text-sm text-purple-400">APIs • PMS • Integrations</div>
-                </div>
-
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">Upsell Automation</h3>
-                    <p class="text-gray-400 mb-4">WhatsApp & email automation workflows</p>
-                    <div class="text-sm text-purple-400">Automation • APIs</div>
-                </div>
-
-                <div class="glass-effect p-8 rounded-2xl">
-                    <h3 class="text-2xl font-bold mb-4">Shopify Store Development</h3>
-                    <p class="text-gray-400 mb-4">
-                        Designed and developed high-converting Shopify stores with custom themes, app integrations, and optimized checkout flows.
-                    </p>
-                    <div class="text-sm text-purple-400">Shopify • Liquid • APIs • UX Optimization</div>
-                    <div class="text-green-400 text-sm mt-2">⚡ Increased conversion rate & AOV with upsell strategies</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services" class="py-32 bg-gray-900/50">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="text-center mb-20">
-                <h2 class="text-5xl font-bold gradient-text mb-6">Services</h2>
-                <p class="text-xl text-gray-400">Solutions I offer</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="glass-effect p-6 rounded-2xl text-center">
-                    <i class="fas fa-code text-3xl mb-4 gradient-text"></i>
-                    <h3 class="font-semibold">Web Development</h3>
-                </div>
-
-                <div class="glass-effect p-6 rounded-2xl text-center">
-                    <i class="fas fa-store text-3xl mb-4 gradient-text"></i>
-                    <h3 class="font-semibold">Shopify Stores</h3>
-                </div>
-
-                <div class="glass-effect p-6 rounded-2xl text-center">
-                    <i class="fas fa-cogs text-3xl mb-4 gradient-text"></i>
-                    <h3 class="font-semibold">CRM Automation</h3>
-                </div>
-
-                <div class="glass-effect p-6 rounded-2xl text-center">
-                    <i class="fas fa-robot text-3xl mb-4 gradient-text"></i>
-                    <h3 class="font-semibold">AI Solutions</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="py-32 gradient-bg">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-5xl font-bold mb-6">Let's Work Together</h2>
-            <p class="text-gray-300 mb-10">Have a project idea? Let’s build something amazing.</p>
-
-            <div class="space-y-4 mb-10">
-                <a href="tel:923322208090"><i class="fas fa-phone"></i> 0332 2208090</a><br>
-                <a href="mailto:mr.usamakhan1002@gmail.com"><i class="fas fa-envelope"></i> mr.usamakhan1002@gmail.com</a><br>
-                <a href="https://www.linkedin.com/in/mr-usama-khan/" target="_blank"><i class="fas fa-link"></i> Linkedin Profile</a>
-            </div>
-
-            <a href="mailto:mr.usamakhan1002@gmail.com" class="bg-gradient-to-r from-purple-600 to-blue-600 px-8 py-4 rounded-full font-semibold">
-                Contact Me
-            </a>
-        </div>
-    </section>
-    <div class="fixed bottom-6 right-6 group z-50">
-    <a href="https://wa.me/923322208090" target="_blank"
-       class="bg-green-500 hover:bg-green-600 text-white w-16 h-16 flex items-center justify-center rounded-full shadow-2xl transition-all duration-300">
-        <i class="fab fa-whatsapp text-3xl"></i>
-    </a>
-    <span class="absolute right-20 bottom-4 bg-black text-white text-sm px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition">
-        Chat on WhatsApp
-    </span>
+<!-- PERSPECTIVE GRID -->
+<div class="p-grid">
+<svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(0,180,255,0)"/>
+      <stop offset="50%" stop-color="rgba(0,180,255,0.1)"/>
+      <stop offset="100%" stop-color="rgba(0,180,255,0.22)"/>
+    </linearGradient>
+  </defs>
+  <line x1="0" y1="380" x2="1440" y2="380" stroke="url(#gf)" stroke-width="0.8"/>
+  <line x1="120" y1="340" x2="1320" y2="340" stroke="url(#gf)" stroke-width="0.6"/>
+  <line x1="240" y1="300" x2="1200" y2="300" stroke="url(#gf)" stroke-width="0.5"/>
+  <line x1="340" y1="260" x2="1100" y2="260" stroke="url(#gf)" stroke-width="0.4"/>
+  <line x1="430" y1="220" x2="1010" y2="220" stroke="url(#gf)" stroke-width="0.3"/>
+  <line x1="510" y1="185" x2="930" y2="185" stroke="url(#gf)" stroke-width="0.2"/>
+  <line x1="580" y1="155" x2="860" y2="155" stroke="url(#gf)" stroke-width="0.15"/>
+  <line x1="720" y1="0" x2="0" y2="400" stroke="rgba(0,180,255,0.1)" stroke-width="0.8"/>
+  <line x1="720" y1="0" x2="180" y2="400" stroke="rgba(0,180,255,0.08)" stroke-width="0.7"/>
+  <line x1="720" y1="0" x2="360" y2="400" stroke="rgba(0,180,255,0.07)" stroke-width="0.6"/>
+  <line x1="720" y1="0" x2="540" y2="400" stroke="rgba(0,180,255,0.06)" stroke-width="0.5"/>
+  <line x1="720" y1="0" x2="720" y2="400" stroke="rgba(0,180,255,0.14)" stroke-width="0.9"/>
+  <line x1="720" y1="0" x2="900" y2="400" stroke="rgba(0,180,255,0.06)" stroke-width="0.5"/>
+  <line x1="720" y1="0" x2="1080" y2="400" stroke="rgba(0,180,255,0.07)" stroke-width="0.6"/>
+  <line x1="720" y1="0" x2="1260" y2="400" stroke="rgba(0,180,255,0.08)" stroke-width="0.7"/>
+  <line x1="720" y1="0" x2="1440" y2="400" stroke="rgba(0,180,255,0.1)" stroke-width="0.8"/>
+</svg>
 </div>
 
-    <!-- Footer -->
-    <footer class="bg-black py-8 text-center text-gray-500">
-        <p>© 2026 Muhammad Usama Khan. All rights reserved.</p>
-    </footer>
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-text">USAMA KHAN PORTFOLIO</div>
+  <div class="ld-sub">Loading Digital Systems...</div>
+  <div class="ld-bar-wrap"></div>
+</div>
 
-    <!-- JS -->
-    <script>
-        // Mobile Menu Toggle
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <span class="mob-close" id="mobClose">[ X ]</span>
+  <a href="#home" onclick="closeMob()">HOME</a>
+  <a href="#about" onclick="closeMob()">ABOUT</a>
+  <a href="#experience" onclick="closeMob()">EXPERIENCE</a>
+  <a href="#projects" onclick="closeMob()">PROJECTS</a>
+  <a href="#services" onclick="closeMob()">SERVICES</a>
+  <a href="#contact" onclick="closeMob()">CONTACT</a>
+</div>
 
-        btn.addEventListener('click', () => {
-            menu.classList.toggle('hidden');
-        });
+<!-- NAV -->
+<nav id="nav">
+  <a href="#home" class="nav-logo">MUK //</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
 
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('bg-gray-900');
-            } else {
-                nav.classList.remove('bg-gray-900');
-            }
-        });
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <div class="hero-tag-dash"></div>
+      <span class="hero-tag-txt">Full-Stack Developer // Technology Lead // 6+ Years</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="line"><span class="word w1">MUHAMMAD</span></span>
+      <span class="line"><span class="word w2">USAMA</span> <span class="word w3">KHAN</span></span>
+    </h1>
+    <div class="hero-role">PHP <span>Laravel</span> · Shopify · AI Automation · CRM Systems</div>
+    <div class="hero-bottom">
+      <div>
+        <p class="hero-sub">Building <span>scalable AI-powered CRMs</span>, automation systems, and eCommerce platforms. <span>6+ years</span> transforming business ideas into high-performance digital solutions.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-neon"><span>▶ Hire Me Now</span></a>
+          <a href="#projects" class="btn-outline-neon">View Projects →</a>
+        </div>
+      </div>
+      <div class="stats-box" style="animation:fadeUp .9s 3.7s ease both;">
+        <div><span class="sb-num" data-count="6">0</span><span class="sb-label">Yrs Experience</span></div>
+        <div><span class="sb-num" data-count="25">0</span><span class="sb-label">Projects</span></div>
+        <div><span class="sb-num" data-count="99">0</span><span class="sb-label">% Satisfaction</span></div>
+        <div><span class="sb-num" data-count="5">0</span><span class="sb-label">Tech Stacks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        // Smooth scroll fix for mobile menu links
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.add('hidden');
-            });
-        });
-    </script>
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span class="t-item">PHP Laravel</span><span class="t-item">Shopify</span><span class="t-item">AI Automation</span><span class="t-item">CRM Systems</span><span class="t-item">Vue.js</span><span class="t-item">REST APIs</span><span class="t-item">eCommerce</span><span class="t-item">Full-Stack Dev</span>
+    <span class="t-item">PHP Laravel</span><span class="t-item">Shopify</span><span class="t-item">AI Automation</span><span class="t-item">CRM Systems</span><span class="t-item">Vue.js</span><span class="t-item">REST APIs</span><span class="t-item">eCommerce</span><span class="t-item">Full-Stack Dev</span>
+  </div>
+</div>
 
+<!-- ABOUT -->
+<section id="about" class="rf-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sr">
+      <div class="s-eyebrow"><span class="s-eyebrow-box">About Me</span></div>
+      <h2 class="s-title">FULL-STACK <span class="neon">ARCHITECT</span><br/>WITH <span class="orange">AI EXPERTISE</span></h2>
+      <p class="s-sub" style="margin-bottom:60px;">With 6+ years as a Full-Stack Developer and Technology Lead, I specialize in crafting intelligent systems that drive business growth.</p>
+    </div>
+    <div class="about-grid">
+      <div class="sr-l">
+        <div class="about-list">
+          <div class="ab-item"><span class="ab-num">01</span><div><div class="ab-title">AI & Automation</div><div class="ab-desc">Intelligent systems that work 24/7, driving business growth without manual input.</div></div></div>
+          <div class="ab-item"><span class="ab-num">02</span><div><div class="ab-title">Scalable Architecture</div><div class="ab-desc">Built to handle millions of users — robust, clean, and maintainable code.</div></div></div>
+          <div class="ab-item"><span class="ab-num">03</span><div><div class="ab-title">eCommerce Expert</div><div class="ab-desc">15+ high-converting Shopify stores with custom upsell automation & optimization.</div></div></div>
+          <div class="ab-item"><span class="ab-num">04</span><div><div class="ab-title">CRM & Integrations</div><div class="ab-desc">End-to-end CRM development with WhatsApp, Meta, and third-party API integrations.</div></div></div>
+          <div class="ab-item"><span class="ab-num">05</span><div><div class="ab-title">Business Automations</div><div class="ab-desc">150+ business automations built — saving time, cutting costs, scaling revenue.</div></div></div>
+        </div>
+      </div>
+      <div class="sr-r">
+        <div class="rf-card profile-card">
+          <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+          <div class="profile-top">
+            <div class="profile-av"><img src="https://mrusama1002.github.io/orbixen-digital/profile.jpg" alt="Muhammad Usama Khan" onerror="this.parentElement.innerHTML='👨‍💻'"/></div>
+            <div class="profile-nm">MUHAMMAD USAMA KHAN</div>
+            <div class="profile-rl">Full-Stack Developer // Technology Lead</div>
+          </div>
+          <div class="profile-bot">
+            <p class="profile-bio">From AI-powered CRMs to seamless eCommerce platforms, I build solutions that scale effortlessly. Based in Leicester, UK — working with startups and enterprises globally.</p>
+            <div class="profile-lnks">
+              <a href="https://www.linkedin.com/in/mr-usama-khan/" target="_blank">[ LinkedIn ]</a>
+              <a href="mailto:mr.usamakhan1002@gmail.com">[ Email ]</a>
+              <a href="https://wa.me/923322208090" target="_blank">[ WhatsApp ]</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="rf-section" style="background:rgba(0,180,255,0.01);padding-top:0;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sr">
+      <div class="s-eyebrow"><span class="s-eyebrow-box">Tech Stack</span></div>
+      <h2 class="s-title">MASTERED <span class="neon">TECHNOLOGIES</span></h2>
+      <p class="s-sub">Powering modern enterprises with battle-tested tools.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="rf-card tech-card sr" style="transition-delay:.05s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="tech-card-title">Backend</div>
+        <div class="tech-pills">
+          <span class="tech-pill">PHP Laravel</span><span class="tech-pill">CodeIgniter</span><span class="tech-pill">CakePHP</span><span class="tech-pill">REST APIs</span><span class="tech-pill">MySQL</span><span class="tech-pill">Livewire</span>
+        </div>
+      </div>
+      <div class="rf-card tech-card sr" style="transition-delay:.1s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="tech-card-title">Frontend</div>
+        <div class="tech-pills">
+          <span class="tech-pill">Vue.js</span><span class="tech-pill">Tailwind CSS</span><span class="tech-pill">Bootstrap</span><span class="tech-pill">JavaScript</span><span class="tech-pill">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="rf-card tech-card sr" style="transition-delay:.15s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="tech-card-title">eCommerce & Tools</div>
+        <div class="tech-pills">
+          <span class="tech-pill">Shopify</span><span class="tech-pill">WordPress</span><span class="tech-pill">WooCommerce</span><span class="tech-pill">MySQL</span><span class="tech-pill">AWS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="rf-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sr">
+      <div class="s-eyebrow"><span class="s-eyebrow-box">Experience</span></div>
+      <h2 class="s-title">PROFESSIONAL <span class="neon">JOURNEY</span></h2>
+      <p class="s-sub">Proven track record of delivering measurable business impact.</p>
+    </div>
+    <div class="exp-list">
+      <div class="rf-card exp-card sr" style="transition-delay:.05s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="exp-tag">Current Role</div>
+        <div class="exp-company">// BookingWhizz</div>
+        <div class="exp-role">PRODUCT & <span class="neon">TECH LEAD</span></div>
+        <p class="exp-desc">Led development of AI-powered booking engine with 300% conversion improvement. Built complete CRM with reporting, upselling & WhatsApp META integration.</p>
+        <div class="exp-pills">
+          <span class="exp-pill">Laravel</span><span class="exp-pill">Vue.js</span><span class="exp-pill">MySQL</span><span class="exp-pill">Campaign Automation</span><span class="exp-pill">Upsell Module</span>
+        </div>
+        <div class="exp-impact">10x booking automation | $500K revenue impact</div>
+      </div>
+      <div class="rf-card exp-card sr" style="transition-delay:.1s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="exp-tag">eCommerce</div>
+        <div class="exp-company">// Multiple eCommerce Brands</div>
+        <div class="exp-role">SHOPIFY <span class="neon">DEVELOPER</span></div>
+        <p class="exp-desc">Built 15+ high-converting Shopify stores with custom upsell automation. Designed and optimized checkout flows for maximum conversion rate.</p>
+        <div class="exp-pills">
+          <span class="exp-pill">Shopify</span><span class="exp-pill">Liquid</span><span class="exp-pill">APIs</span>
+        </div>
+        <div class="exp-impact">45% AOV increase | 200K+ orders processed</div>
+      </div>
+      <div class="rf-card exp-card sr" style="transition-delay:.15s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="exp-tag">Full-Stack</div>
+        <div class="exp-company">// Native Brains, Valuency</div>
+        <div class="exp-role">FULL-STACK <span class="neon">DEVELOPER</span></div>
+        <p class="exp-desc">Developed scalable POS systems, CMS platforms, and API integrations for global clients. Built SaaS and B2B systems from the ground up.</p>
+        <div class="exp-pills">
+          <span class="exp-pill">PHP Laravel</span><span class="exp-pill">CakePHP</span><span class="exp-pill">MySQL</span><span class="exp-pill">Vue.js</span><span class="exp-pill">Livewire</span><span class="exp-pill">Rest API</span>
+        </div>
+        <div class="exp-impact">Built scalable SaaS & B2B systems</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="rf-section" style="background:rgba(0,180,255,0.01);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sr">
+      <div class="s-eyebrow"><span class="s-eyebrow-box">Projects</span></div>
+      <h2 class="s-title">REAL-WORLD <span class="neon">SYSTEMS</span></h2>
+      <p class="s-sub">Delivering measurable impact across industries.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="rf-card proj-card sr" style="transition-delay:.05s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 01</div>
+        <div class="proj-title">AI-POWERED <span class="neon">CRM</span></div>
+        <p class="proj-desc">Centralized CRM with automation & loyalty engine. Full AI integration for customer journey management.</p>
+        <div class="proj-tags"><span class="proj-tag">Laravel</span><span class="proj-tag">AI</span><span class="proj-tag">APIs</span></div>
+      </div>
+      <div class="rf-card proj-card sr" style="transition-delay:.1s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 02</div>
+        <div class="proj-title">POS <span class="neon">MANAGEMENT</span></div>
+        <p class="proj-desc">B2B POS system with reseller modules, subscriptions & full inventory tracking for retail operations.</p>
+        <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">SaaS</span></div>
+      </div>
+      <div class="rf-card proj-card sr" style="transition-delay:.15s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 03</div>
+        <div class="proj-title">TELEMART <span class="neon">API</span></div>
+        <p class="proj-desc">Integrated product syncing, order automation & inventory via Telemart.pk APIs with real-time webhooks.</p>
+        <div class="proj-tags"><span class="proj-tag">REST API</span><span class="proj-tag">Laravel</span><span class="proj-tag">Webhooks</span></div>
+      </div>
+      <div class="rf-card proj-card sr" style="transition-delay:.2s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 04</div>
+        <div class="proj-title">OTA BOOKING <span class="neon">INTEGRATIONS</span></div>
+        <p class="proj-desc">Integrated hotel systems with Agoda & Booking.com for real-time bookings and property management.</p>
+        <div class="proj-tags"><span class="proj-tag">APIs</span><span class="proj-tag">PMS</span><span class="proj-tag">Integrations</span></div>
+      </div>
+      <div class="rf-card proj-card sr" style="transition-delay:.25s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 05</div>
+        <div class="proj-title">UPSELL <span class="neon">AUTOMATION</span></div>
+        <p class="proj-desc">WhatsApp & email automation workflows for post-purchase upselling and customer retention.</p>
+        <div class="proj-tags"><span class="proj-tag">Automation</span><span class="proj-tag">APIs</span><span class="proj-tag">WhatsApp</span></div>
+      </div>
+      <div class="rf-card proj-card sr" style="transition-delay:.3s">
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="proj-id">PROJ // 06</div>
+        <div class="proj-title">SHOPIFY <span class="neon">STORES</span></div>
+        <p class="proj-desc">Designed and developed high-converting Shopify stores with custom themes & optimized checkout flows.</p>
+        <div class="proj-tags"><span class="proj-tag">Shopify</span><span class="proj-tag">Liquid</span><span class="proj-tag">APIs</span><span class="proj-tag">UX</span></div>
+        <div class="proj-impact" style="margin-top:8px;font-size:0.72rem;">⚡ Increased conversion rate & AOV with upsell strategies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="rf-section">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="sr" style="text-align:center;">
+      <div class="s-eyebrow" style="justify-content:center;"><span class="s-eyebrow-box">Services</span></div>
+      <h2 class="s-title" style="text-align:center;">WHAT I <span class="neon">OFFER</span></h2>
+    </div>
+    <div class="svc-grid">
+      <div class="rf-card svc-rf sr" style="transition-delay:.05s"><div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div><span class="svc-icon-rf">🌐</span><div class="svc-title-rf">Web Development</div><div class="svc-line"></div></div>
+      <div class="rf-card svc-rf sr" style="transition-delay:.1s"><div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div><span class="svc-icon-rf">🛒</span><div class="svc-title-rf">Shopify Stores</div><div class="svc-line"></div></div>
+      <div class="rf-card svc-rf sr" style="transition-delay:.15s"><div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div><span class="svc-icon-rf">🤖</span><div class="svc-title-rf">CRM Automation</div><div class="svc-line"></div></div>
+      <div class="rf-card svc-rf sr" style="transition-delay:.2s"><div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div><span class="svc-icon-rf">✨</span><div class="svc-title-rf">AI Solutions</div><div class="svc-line"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="rf-section" style="background:rgba(0,180,255,0.01);">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="sr" style="text-align:center;margin-bottom:60px;">
+      <div class="s-eyebrow" style="justify-content:center;"><span class="s-eyebrow-box">Contact</span></div>
+      <h2 class="s-title" style="text-align:center;">LET'S <span class="neon">BUILD</span><br/>SOMETHING <span class="orange">AMAZING</span></h2>
+      <p class="s-sub" style="margin:0 auto;">Have a project idea? Let's turn it into reality.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="sr-l">
+        <a href="tel:923322208090" class="ci-rf"><span class="ci-icon-rf">📞</span><div><span class="ci-lbl">Phone</span><span class="ci-val">0332 2208090</span></div></a>
+        <a href="mailto:mr.usamakhan1002@gmail.com" class="ci-rf"><span class="ci-icon-rf">✉️</span><div><span class="ci-lbl">Email</span><span class="ci-val">mr.usamakhan1002@gmail.com</span></div></a>
+        <a href="https://www.linkedin.com/in/mr-usama-khan/" target="_blank" class="ci-rf"><span class="ci-icon-rf">💼</span><div><span class="ci-lbl">LinkedIn</span><span class="ci-val">linkedin.com/in/mr-usama-khan</span></div></a>
+        <a href="https://wa.me/923322208090" target="_blank" class="ci-rf" style="border-color:rgba(37,211,102,0.25);"><span class="ci-icon-rf">💬</span><div><span class="ci-lbl" style="color:#25D366">WhatsApp</span><span class="ci-val">Chat on WhatsApp →</span></div></a>
+        <div class="urgency-rf"><h4>▶ OPEN FOR HIRE</h4><p>Looking for a <span class="hi">full-stack developer</span> who delivers? Let's talk about your project and what we can build together.</p></div>
+      </div>
+      <div class="sr-r">
+        <div class="form-rf">
+          <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+          <div class="form-title-rf">// CONTACT ME</div>
+          <div class="fg-row">
+            <div class="fg-rf"><label class="fg-label">Name</label><input class="fg-input" type="text" placeholder="Your Name_"/></div>
+            <div class="fg-rf"><label class="fg-label">Email</label><input class="fg-input" type="email" placeholder="your@email.com_"/></div>
+          </div>
+          <div class="fg-rf">
+            <label class="fg-label">Project Type</label>
+            <select class="fg-input">
+              <option value="">Select project type...</option>
+              <option>Web Development</option>
+              <option>Shopify Store</option>
+              <option>CRM / Automation</option>
+              <option>AI Solution</option>
+              <option>Full-Stack Development</option>
+              <option>API Integration</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg-rf"><label class="fg-label">Budget Range</label>
+            <select class="fg-input">
+              <option value="">Select budget...</option>
+              <option>Under $1,000</option>
+              <option>$1,000 - $5,000</option>
+              <option>$5,000 - $15,000</option>
+              <option>$15,000+</option>
+            </select>
+          </div>
+          <div class="fg-rf"><label class="fg-label">Project Details</label><textarea class="fg-input" placeholder="Tell me about your project..."></textarea></div>
+          <button class="f-submit-rf" onclick="handleSubmit(this)"><span>▶ SEND MESSAGE — LET'S BUILD TOGETHER</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo-rf">MUK //</div>
+  <div class="f-copy">© 2026 Muhammad Usama Khan · Full-Stack Developer · Leicester, UK</div>
+  <div class="f-lnks">
+    <a href="#home">HOME</a><a href="#experience">EXP</a><a href="#projects">WORK</a><a href="#contact">HIRE</a>
+  </div>
+</footer>
+
+<a href="https://wa.me/923322208090" class="wa-rf" target="_blank">💬</a>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const l=document.getElementById('loader');
+    l.style.transition='opacity 0.8s ease';l.style.opacity='0';
+    setTimeout(()=>l.style.display='none',800);
+  },2400);
+});
+
+// STARS
+const sc=document.getElementById('starCanvas');
+const sctx=sc.getContext('2d');
+function rsz(){sc.width=window.innerWidth;sc.height=window.innerHeight;}
+rsz();window.addEventListener('resize',rsz);
+const stars=Array.from({length:160},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.2+0.2,a:Math.random(),va:(Math.random()-.5)*0.005}));
+(function animS(){
+  sctx.clearRect(0,0,sc.width,sc.height);
+  stars.forEach(s=>{
+    s.a+=s.va;if(s.a<0||s.a>1)s.va*=-1;
+    sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sctx.fillStyle=`rgba(0,180,255,${s.a*0.4})`;sctx.fill();
+  });
+  requestAnimationFrame(animS);
+})();
+
+// CURSOR
+const cur=document.getElementById('cur'),box=document.getElementById('cur-box');
+let mx=0,my=0,bx=0,by=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function ab(){bx+=(mx-bx)*.1;by+=(my-by)*.1;box.style.left=bx+'px';box.style.top=by+'px';requestAnimationFrame(ab);})();
+document.querySelectorAll('a,button,.rf-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';box.style.width='48px';box.style.height='48px';box.style.borderColor='rgba(0,87,255,0.8)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';box.style.width='28px';box.style.height='28px';box.style.borderColor='var(--neon)';});
+});
+
+// NAV
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+// HAMBURGER
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobNav').classList.add('open'));
+document.getElementById('mobClose').addEventListener('click',closeMob);
+function closeMob(){document.getElementById('mobNav').classList.remove('open');}
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:0.1});
+document.querySelectorAll('.sr,.sr-l,.sr-r').forEach(el=>obs.observe(el));
+
+// COUNT UP
+function countUp(el){const t=+el.dataset.count;let c=0;const iv=setInterval(()=>{c=Math.min(c+Math.ceil(t/60),t);el.textContent=c;if(c>=t)clearInterval(iv);},28);}
+const co=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){countUp(e.target);co.unobserve(e.target);}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+// FORM
+function handleSubmit(btn){
+  const orig=btn.innerHTML;
+  btn.innerHTML='<span>✓ MESSAGE SENT — I\'LL BE IN TOUCH SOON</span>';
+  btn.style.background='var(--neon)';btn.style.color='#020610';btn.disabled=true;
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';btn.style.color='';btn.disabled=false;},4500);
+}
+
+// LOGO GLITCH
+const logo=document.querySelector('.nav-logo');
+setInterval(()=>{
+  logo.style.textShadow='2px 0 #0057ff, -2px 0 #00b4ff';
+  setTimeout(()=>{logo.style.textShadow='0 0 20px rgba(0,180,255,0.5)';},80);
+},5000);
+</script>
 </body>
 </html>
